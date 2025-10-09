@@ -18,7 +18,7 @@ defaults:
 jobs:
   maven-release:
     runs-on: ubuntu-latest
-    name: Release power-server
+    name: Release
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true}}
     outputs:
       already_released: ${{steps.released.outputs.already_released}}
@@ -37,7 +37,7 @@ jobs:
       - name: Check if already released
         id: released
         run: |
-          if curl --output /dev/null --silent --head --fail "https://repo1.maven.org/maven2/net/laprun/sustainability/power-server/${{steps.metadata.outputs.current-version}}"; then
+          if curl --output /dev/null --silent --head --fail "https://repo1.maven.org/maven2/net/laprun/sustainability/powermetrics-analyzer/${{steps.metadata.outputs.current-version}}"; then
             echo "already_released=true" >> $GITHUB_OUTPUT
           fi
 
@@ -81,7 +81,7 @@ jobs:
     needs: [maven-release]
     strategy:
       matrix:
-        os: [ ubuntu-latest, macOS-latest, macos-13 ]
+        os: [ macos-latest, macos-26 ]
     uses: ./.github/workflows/native-build.yml
     with:
       platform: ${{ matrix.os }}
@@ -103,7 +103,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
-          pattern: power-server-*
+          pattern: powermetrics-*
           merge-multiple: true
 
       - name: 'Set up Java'
@@ -117,7 +117,7 @@ jobs:
         env:
           JRELEASER_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mvn -ntp -B --file server/pom.xml -Prelease -DartifactsDir=artifacts jreleaser:full-release
+          mvn -ntp -B --file pom.xml -Prelease -DartifactsDir=artifacts jreleaser:full-release
 
       - name: 'JReleaser output'
         if: always()
