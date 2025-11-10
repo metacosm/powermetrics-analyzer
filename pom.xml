@@ -44,7 +44,7 @@
         <skipITs>true</skipITs>
         <format.skip>false</format.skip>
 
-        <quarkus.platform.version>3.28.2</quarkus.platform.version>
+        <quarkus.platform.version>3.29.2</quarkus.platform.version>
         <power-server.version>0.3.0</power-server.version>
 
 
